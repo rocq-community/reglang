@@ -163,7 +163,7 @@ Section KleeneAlgorithm.
     (delta p x == q) && [forall (i : 'I_(size x) | 0 < i), delta p (take i x) \in X].
   Notation "'L^' X" := (L X) (at level 8,format "'L^' X").
 
-  Lemma dfa_L x y w : w \in L^setT x y = (delta x w == y).
+  Lemma dfa_L x y w : (w \in L^setT x y) = (delta x w == y).
   Proof.
     rewrite unfold_in. case: (_ == _) => //=.
     apply/forall_inP => ? ?. by rewrite inE.
@@ -370,14 +370,14 @@ Definition Inter (char : finType) (r s : regexp char) :=
   dfa_to_re (dfa_op andb (re_to_dfa r) (re_to_dfa s)).
 
 Lemma Inter_correct (char : finType) (r s : regexp char) w :
-  w \in Inter r s = (w \in r) && (w \in s).
+  (w \in Inter r s) = (w \in r) && (w \in s).
 Proof. by rewrite /Inter -dfa_to_re_correct dfa_op_correct !re_to_dfa_correct. Qed.
 
 Definition Neg (char : finType) (r : regexp char) :=
   dfa_to_re (dfa_compl (re_to_dfa r)).
 
 Lemma Neg_correct (char : finType) (r : regexp char) w :
-  w \in Neg r = (w \notin r).
+  (w \in Neg r) = (w \notin r).
 Proof. by rewrite /Neg -dfa_to_re_correct dfa_compl_correct !re_to_dfa_correct. Qed.
 
 (** ** Regular expression for images of homomorphimsms *)
@@ -464,7 +464,7 @@ Fixpoint Rev (char : finType) (e : regexp char) :=
   end.
 
 Lemma Rev_correct (char : finType) (e : regexp char) w :
-  w \in Rev e = (rev w \in e).
+  (w \in Rev e) = (rev w \in e).
 Proof.
   elim: e w => [||a|e IH|e1 IH1 e2 IH2|e1 IH1 e2 IH2] w //.
   - rewrite !inE. apply/eqP/idP; first by move->.
