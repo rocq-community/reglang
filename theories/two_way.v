@@ -137,7 +137,7 @@ Section DFA2.
 
   Lemma step_fun x : functional (step M x).
   Proof.
-    have lr: ((R == L = false)*(L == R = false))%type by done.
+    have lr: (((R == L) = false)*((L == R) = false))%type by done.
     move => [p i] [q j] [r k]. rewrite /step.
     case: (read1 p i) => [ -> |[[q' [|]] -> ]]; first by rewrite !inE.
     - rewrite !inE !xpair_eqE -/L -/R !lr !eqxx !andbT !andbF /=.
@@ -166,7 +166,7 @@ Section DFAtoDFA2.
      |}.
 
   Lemma drop_accept (w : word char) (i : 'I_(size w)) (q : A) :
-    drop i w \in dfa_accept q = (drop i.+1 w \in dfa_accept (dfa_trans q (tnth (tape w) i))).
+    (drop i w \in dfa_accept q) = (drop i.+1 w \in dfa_accept (dfa_trans q (tnth (tape w) i))).
   Proof.
     case: w i q => [[//]|a w [m Hm] q]. rewrite [drop]lock (tnth_nth a) /= -lock.
     elim: {w} (a :: w) m Hm q => [|b w IHw [|m] Hm q]; first by case.
@@ -200,7 +200,7 @@ Section DFAtoDFA2.
     move => H fin_f. case/connectP => p. elim: p i H q => //= [|[q' j] p IHp i Hi q].
     - move => i Hi q _ [<- <-]. rewrite drop_size -topredE /= accept_nil. by rewrite inE in fin_f.
     - rewrite {1}/step /read. case: (ord2P i) => /= [|/eqP->|i' Hi']; try by rewrite ?inE ?(negbTE Hi).
-      rewrite !inE !xpair_eqE (_ : L == R = false) ?eqxx ?andbT ?andbF ?orbF -?andbA //=.
+      rewrite !inE !xpair_eqE (_ : (L == R) = false) ?eqxx ?andbT ?andbF ?orbF -?andbA //=.
       case/and3P => /eqP -> /eqP E. rewrite -Hi' drop_accept.
       have -> : i'.+1 = j.-1 by rewrite E. apply IHp.
       by apply: contra_eq_neq E =>->.

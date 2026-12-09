@@ -33,7 +33,7 @@ Definition dfa_iso (A1 A2 : dfa) :=
   exists i: A1 -> A2,
     [/\ bijective i,
         forall x a, i (dfa_trans x a) = dfa_trans (i x) a,
-        forall x, i (x) \in dfa_fin A2 = (x \in dfa_fin A1) &
+        forall x, (i (x) \in dfa_fin A2) = (x \in dfa_fin A1) &
         i (dfa_s A1) = dfa_s A2 ].
 
 Section Isomopism.
@@ -46,10 +46,10 @@ Section Isomopism.
   Definition iso := delta_s B \o cr A_conn.
   Definition iso_inv := delta_s A \o cr B_conn.
 
-  Lemma delta_iso w x : delta (iso x) w \in dfa_fin B = (delta x w \in dfa_fin A).
+  Lemma delta_iso w x : (delta (iso x) w \in dfa_fin B) = (delta x w \in dfa_fin A).
   Proof using L_AB. by rewrite -{2}[x](crK (Sf := A_conn)) -!delta_cat !delta_lang L_AB. Qed.
 
-  Lemma delta_iso_inv w x : delta (iso_inv x) w \in dfa_fin A = (delta x w \in dfa_fin B).
+  Lemma delta_iso_inv w x : (delta (iso_inv x) w \in dfa_fin A) = (delta x w \in dfa_fin B).
   Proof using L_AB. by rewrite -{2}[x](crK (Sf := B_conn)) -!delta_cat !delta_lang L_AB. Qed.
 
   Lemma can_iso : cancel iso_inv iso.

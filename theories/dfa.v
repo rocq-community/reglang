@@ -97,7 +97,7 @@ Definition dfa_compl :=
      dfa_trans := (@dfa_trans A1) |}.
 
 Lemma dfa_compl_correct w :
-  w \in dfa_lang dfa_compl = (w \notin dfa_lang A1).
+  (w \in dfa_lang dfa_compl) = (w \notin dfa_lang A1).
 Proof.
   rewrite /dfa_lang !inE {2}/dfa_compl /=.
   by rewrite /dfa_accept inE.
@@ -111,7 +111,7 @@ Definition dfa_op  :=
      dfa_trans x a := (dfa_trans x.1 a, dfa_trans x.2 a) |}.
 
 Lemma dfa_op_correct w :
-  w \in dfa_lang dfa_op = op (w \in dfa_lang A1) (w \in dfa_lang A2).
+  (w \in dfa_lang dfa_op) = op (w \in dfa_lang A1) (w \in dfa_lang A2).
 Proof.
   rewrite !inE {2}/dfa_op /=.
   elim: w (dfa_s A1) (dfa_s A2) => [| a w IHw] x y; by rewrite !accE ?inE /=.
@@ -119,7 +119,7 @@ Qed.
 
 Definition dfa0 := {| dfa_s := tt; dfa_trans q a := tt; dfa_fin := set0 |}.
 
-Lemma dfa0_correct x : x \in dfa_lang dfa0 = false.
+Lemma dfa0_correct x : (x \in dfa_lang dfa0) = false.
 Proof. by rewrite -delta_lang inE. Qed.
 
 End DFAOps.

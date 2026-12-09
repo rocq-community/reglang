@@ -97,7 +97,7 @@ Section Language.
   Proof. by rewrite /vec_of /I_of mem_filter mem_iota add0n size_map => /andP[_]. Qed.
 
   Lemma I_of_vecP k a w: k < size w ->
-    (k \in I_of (vec_of w) (enum_rank a) = (nth a w k == a)).
+    (k \in I_of (vec_of w) (enum_rank a)) = (nth a w k == a).
   Proof.
     move => H. rewrite /vec_of /I_of mem_filter mem_iota add0n size_map /=.
     rewrite (nth_map a) // H andbT.
@@ -235,7 +235,7 @@ Proof.
 Qed.
 
 Lemma I_of_glue0 i b n (v : seq (vec n)) :
-  i \in I_of (glue b v) 0 = nth false b i.
+  (i \in I_of (glue b v) 0) = nth false b i.
 Proof.
   rewrite mem_filter mem_iota add0n leq0n andTb.
   rewrite nth_glue0 size_glue leq_max andbC.
@@ -254,7 +254,7 @@ Proof.
 Qed.
 
 Lemma I_of_glueS i b n (v : seq (vec n)) k :
-  i \in I_of (glue b v) k.+1 = nth false (nth [tuple of nseq n false] v i) k.
+  (i \in I_of (glue b v) k.+1) = nth false (nth [tuple of nseq n false] v i) k.
 Proof.
   rewrite mem_filter mem_iota add0n leq0n andTb.
   rewrite nth_glueS size_glue leq_max andbC orbC.
@@ -523,7 +523,7 @@ Lemma sat_true I : I |= TT.
 Proof. done. Qed.
 
 Definition And s t := Not (Imp s (Not t)).
-Notation "s :/\: t" := (And s t) (at level 45).
+Notation "s :/\: t" := (And s t) (at level 45, left associativity).
 
 Lemma sat_and I s t : I |= And s t <-> (I |= s /\ I |= t).
 Proof.
@@ -908,7 +908,7 @@ Section NFAtoMSO.
       pose t := [tuple pos i | i < #|A|].
       exists t.
       have tP k N (i : 'I_#|A|) :
-        k \in nth N t i = (k <= size r) && (nth s (s::r) k == val i).
+        (k \in nth N t i) = (k <= size r) && (nth s (s::r) k == val i).
       { by rewrite -tnth_nth tnth_mktuple mem_filter mem_iota /= add0n ltnS andbC. }
       rewrite !sat_and; repeat split.
       + apply/(sat_part (k := (size w))). by rewrite cat_size.
